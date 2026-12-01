@@ -2,9 +2,9 @@
 Contributors: butterflymedia
 Tags: charity, donations, fundraising, woocommerce, campaigns, nonprofit
 Requires at least: 7.1
-Tested up to: 7.1.3
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 Requires Plugins: woocommerce
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -23,14 +23,14 @@ Raise money for your cause with campaigns, peer-style volunteer fundraisers, and
 * Admin settings for volunteer campaign moderation, notification emails, and optional webhooks (e.g. GoHighLevel).
 * Shortcodes for campaign UI on any page.
 
-Product information and documentation: [WP Charity on 4Property](https://4property.com/wordpress-plugins/wp-charity-wordpress-donation-plugin-fundraising/).
+Source code, documentation and support: [WP Charity on GitHub](https://github.com/wolffe/wp-charity).
 
 == Installation ==
 
 1. Install and activate **WooCommerce**.
 2. Upload the plugin folder to `/wp-content/plugins/` or install via the Plugins screen.
 3. Activate **WP Charity for WooCommerce**.
-4. In **WP Charity** settings, set the member account page, notification options, and optional webhook URLs.
+4. Go to **WP Charity → Settings & Reports**. The getting-started checklist at the top shows what is left to set up: the volunteer account page, a donation product and your first campaign.
 5. Create campaigns under **WP Charity** in the admin menu and assign a donation product per campaign where needed.
 
 == Frequently Asked Questions ==
@@ -45,7 +45,7 @@ Yes. Volunteers use the front-end account page; they are not intended to use the
 
 = Where do I see donations per campaign? =
 
-Orders store a campaign ID on the relevant line item. The admin donations report and campaign list include campaign-related totals where implemented.
+Go to **WP Charity → Settings & Reports → Reports**. "Totals by campaign" shows what each campaign has raised and lists its orders; "Every donation" lists each donation. Both can be downloaded as CSV for Excel or Google Sheets. The Campaigns list also has a Total donated column.
 
 == Screenshots ==
 
@@ -54,6 +54,14 @@ Orders store a campaign ID on the relevant line item. The admin donations report
 3. WooCommerce order screen: assign or reassign a line item to a campaign.
 
 == Changelog ==
+
+= 1.2.7 =
+* **Admin layout:** Settings, Reports and Help are now three clear tabs. Reports holds both "Totals by campaign" (moved from Help) and "Every donation", each with its own CSV download, plus a short note on which orders are counted. The How To questions now live in Help, next to the shortcodes.
+* **Easier settings:** A getting-started checklist shows what is left to set up (account page, account shortcode, donation product, first campaign) with a link for each step. Settings are grouped into plain-language sections; GoHighLevel webhooks move into an optional "Advanced" section. Colour pickers now show the real default colours instead of black.
+* **Campaign editor:** Friendlier labels and explanations for the main campaign, volunteer fundraising, donation product, goal and donation box options, with a shortcut to create a donation product when none exists.
+* **Uninstall:** Deleting the plugin now removes its settings, cached totals, queued notification emails, the Volunteer role and the campaign capabilities. Campaigns and the campaign links on WooCommerce orders are kept as donation records.
+* **Security:** Settings are saved with stricter sanitising (colours as hex values, approval status limited to its two choices) and every saved value is escaped on output.
+* **Meta:** Plugin page moved to https://github.com/wolffe/wp-charity. Tested up to WordPress 7.2 and WooCommerce 11.3.1.
 
 = 1.2.6 =
 * **Campaign goals:** Optional "Hide goal progress once the target is reached" setting in the admin and volunteer campaign editors hides the target, percentage, progress bar and success message once funded, keeping the amount raised and donation controls visible. Existing campaigns retain their current display by default.

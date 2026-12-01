@@ -9,7 +9,7 @@
         grid-template-columns: 1fr;
     }
 }
-/* Help reports and the code-backed setup guide. */
+/* Help questions and answers, report pagination. */
 .cm-how-to { max-width: 900px; }
 .cm-how-to details { background: #fff; border: 1px solid #dcdcde; padding: 16px; margin: 12px 0; }
 .cm-how-to summary { cursor: pointer; font-weight: 600; }
@@ -68,3 +68,22 @@ body.post-type-campaign .column-campaign_type .cm-campaign-badge--volunteers {
         border-color: ButtonText;
     }
 }
+
+/* Settings: getting-started checklist and optional integrations. */
+.fxm-admin .notice.inline { margin: 16px 0; }
+.fxm-admin .notice.inline .dashicons { color: #00a32a; }
+.fxm-setup { max-width: 900px; margin: 16px 0 8px; padding: 4px 20px 12px; background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #72aee6; }
+.fxm-setup__steps { margin: 0 0 0 1.5em; }
+.fxm-setup__steps li { margin: 0 0 12px; line-height: 1.6; }
+.fxm-setup__steps .dashicons { vertical-align: text-bottom; }
+.fxm-setup__steps .is-done { color: #50575e; }
+.fxm-setup__steps .is-done .dashicons { color: #00a32a; }
+.fxm-setup__steps .is-todo .dashicons { color: #996800; }
+.fxm-settings h2 { margin-top: 2em; padding-top: 1em; border-top: 1px solid #dcdcde; }
+.fxm-settings h2:first-of-type { border-top: 0; }
+.fxm-advanced { max-width: 900px; margin-top: 2em; padding: 12px 16px; background: #fff; border: 1px solid #dcdcde; }
+.fxm-advanced summary { cursor: pointer; font-weight: 600; }
+.fxm-help__flow { max-width: 900px; line-height: 1.7; }
+.fxm-report-note { max-width: 900px; margin-top: 24px; }
+.fxm-report-note summary { cursor: pointer; font-weight: 600; }
+.fxm-admin .subsubsub { margin-bottom: 4px; }

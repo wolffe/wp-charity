@@ -61,8 +61,8 @@ Before installing the plugin, ensure your WordPress installation meets these req
 
 #### 1. Access Settings
 
-- Go to Settings > WP Charity in your WordPress admin panel
-- You'll see several tabs: **Dashboard** and **Help**
+- Go to **WP Charity → Settings & Reports** in your WordPress admin panel
+- You'll see three tabs: **Settings** (with a getting-started checklist), **Reports** (totals by campaign and every donation, with CSV downloads) and **Help** (questions and answers, shortcodes)
 
 #### 2. General Settings
 

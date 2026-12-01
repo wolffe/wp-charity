@@ -97,38 +97,38 @@ function cm_unified_campaign_metabox_callback( $post ) {
 
     echo '<div class="fxm--grid-container">
         <div>
-            <h3>' . __( 'Parent Campaign', 'wp-charity' ) . '</h3>
+            <h3><label for="parent_campaign">' . esc_html__( 'Main campaign', 'wp-charity' ) . '</label></h3>
             <p>
-                <label for="parent_campaign" class="screen-reader-text">' . __( 'Select Parent Campaign', 'wp-charity' ) . '</label>
-                <select id="parent_campaign" name="parent_campaign" class="widefat">';
+                <select id="parent_campaign" name="parent_campaign" class="widefat" aria-describedby="parent_campaign_help">';
 
-                echo '<option value="0">' . __( '— No Parent —', 'wp-charity' ) . '</option>';
+                echo '<option value="0">' . esc_html__( '— None, this is a main campaign —', 'wp-charity' ) . '</option>';
     foreach ( $campaigns as $campaign ) {
         $selected = selected( $parent_id, $campaign->ID, false );
         echo '<option value="' . esc_attr( $campaign->ID ) . '" ' . $selected . '>' . esc_html( $campaign->post_title ) . '</option>';
     }
                 echo '</select>
-            </p>';
+            </p>
+            <p class="description" id="parent_campaign_help">' . esc_html__( 'Leave this as "None" for a normal campaign. Choose another campaign only if this page raises money for it, like a volunteer’s fundraising page.', 'wp-charity' ) . '</p>';
 
     if ( ! $is_child ) {
         echo '<p>
                     <label>
                         <input type="checkbox" id="allow_volunteer_campaigns" name="allow_volunteer_campaigns" value="1" ' . checked( $allow_volunteers, '1', false ) . '>
-                        ' . __( 'Allow Volunteer Campaigns', 'wp-charity' ) . '
+                        ' . esc_html__( 'Let volunteers fundraise for this campaign', 'wp-charity' ) . '
                     </label>
                 </p>';
-        echo '<p class="description">' . __( 'Check this box to allow volunteers to create their own campaign under this main campaign.', 'wp-charity' ) . '</p>';
+        echo '<p class="description">' . esc_html__( 'Volunteers can then create their own fundraising page for this campaign from the account page and share it with friends and family. All money raised counts towards this campaign.', 'wp-charity' ) . '</p>';
     }
         echo '</div>
         <div>
-            <h3>' . __( 'Associated Product', 'wp-charity' ) . '</h3>';
+            <h3>' . esc_html__( 'Donation product', 'wp-charity' ) . '</h3>';
 
     if ( $is_child ) {
         $parent_product_id = get_post_meta( $parent_id, '_cm_product_id', true );
         if ( $parent_product_id ) {
             $product_id = $parent_product_id;
 
-            echo '<p class="description"><em>' . __( 'This campaign inherits the product from its parent.', 'wp-charity' ) . '</em></p>';
+            echo '<p class="description"><em>' . esc_html__( 'Donations use the same product as the main campaign.', 'wp-charity' ) . '</em></p>';
             echo '<input type="hidden" name="cm_product_id" value="' . esc_attr( $parent_product_id ) . '">';
 
             // Add permalink to WooCommerce product
@@ -145,15 +145,18 @@ function cm_unified_campaign_metabox_callback( $post ) {
         ];
         $products = get_posts( $args );
 
-        echo '<p><label for="cm_product_id" class="screen-reader-text">' . __( 'Select WooCommerce Product', 'wp-charity' ) . '</label>';
-        echo '<select id="cm_product_id" name="cm_product_id" class="widefat">';
-        echo '<option value="0">' . __( 'Select a Product...', 'wp-charity' ) . '</option>';
+        echo '<p><label for="cm_product_id" class="screen-reader-text">' . esc_html__( 'Donation product', 'wp-charity' ) . '</label>';
+        echo '<select id="cm_product_id" name="cm_product_id" class="widefat" aria-describedby="cm_product_id_help">';
+        echo '<option value="0">' . esc_html__( '— Choose a product —', 'wp-charity' ) . '</option>';
         foreach ( $products as $product ) {
             $selected = selected( $product_id, $product->ID, false );
             echo '<option value="' . esc_attr( $product->ID ) . '" ' . $selected . '>' . esc_html( $product->post_title ) . '</option>';
         }
         echo '</select></p>
-        <p>' . __( 'Assign a WooCommerce product to this campaign to receive donations.', 'wp-charity' ) . '</p>';
+        <p class="description" id="cm_product_id_help">' . esc_html__( 'People pay through this WooCommerce product when they donate. Without one, the campaign cannot take donations. Use a variable product to offer a choice of amounts.', 'wp-charity' ) . '</p>';
+        if ( ! $products ) {
+            echo '<p><a class="button" href="' . esc_url( admin_url( 'post-new.php?post_type=product' ) ) . '">' . esc_html__( 'Create a donation product', 'wp-charity' ) . '</a></p>';
+        }
     }
 
         echo '</div>
@@ -162,8 +165,10 @@ function cm_unified_campaign_metabox_callback( $post ) {
     // Campaign Details Section
     echo '<h3>' . __( 'Campaign Details', 'wp-charity' ) . '</h3>';
 
-    echo '<p><label for="donation_goal">' . sprintf( __( 'Donation Goal (%s)', 'wp-charity' ), get_woocommerce_currency_symbol() ) . '</label>';
-    echo '<input type="number" id="donation_goal" name="donation_goal" value="' . esc_attr( $donation_goal ) . '" min="0" step="0.01" class="widefat"></p>';
+    /* translators: %s: currency symbol. */
+    echo '<p><label for="donation_goal">' . sprintf( esc_html__( 'Fundraising goal (%s)', 'wp-charity' ), esc_html( get_woocommerce_currency_symbol() ) ) . '</label>';
+    echo '<input type="number" id="donation_goal" name="donation_goal" value="' . esc_attr( $donation_goal ) . '" min="0" step="0.01" class="widefat" aria-describedby="donation_goal_help"></p>';
+    echo '<p class="description" id="donation_goal_help">' . esc_html__( 'The amount you hope to raise. A progress bar shows how close you are. Leave empty for no goal.', 'wp-charity' ) . '</p>';
 
     echo '<p><label><input type="checkbox" name="hide_goal_after_reached" value="1" ' . checked( get_post_meta( $post->ID, '_hide_goal_after_reached', true ), '1', false ) . '> ' . esc_html__( 'Hide goal progress once the target is reached', 'wp-charity' ) . '</label></p>';
     echo '<p class="description">' . esc_html__( 'Hide the target, percentage, progress bar and goal-reached message after reaching the goal. The amount raised and donation controls remain visible.', 'wp-charity' ) . '</p>';
@@ -192,7 +197,7 @@ function cm_unified_campaign_metabox_callback( $post ) {
         <input type="checkbox" id="hide_donation_box" name="hide_donation_box" value="1" ' . checked( $hide_donation_box, '1', false ) . '>
         ' . __( 'Hide donation box', 'wp-charity' ) . '
     </label></p>';
-    echo '<p class="description">' . __( 'Check this box to hide the automatically displayed donation box on the campaign page. Useful when placing it manually with the [campaign_buttons] shortcode.', 'wp-charity' ) . '</p>';
+    echo '<p class="description">' . esc_html__( 'Most people should leave this unticked. Tick it only if you want to place the donation buttons yourself, using the [campaign_buttons] shortcode.', 'wp-charity' ) . '</p>';
 }
 
 // Save all campaign settings

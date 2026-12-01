@@ -1,4 +1,4 @@
-# Validation for 1.2.6
+# Validation for 1.2.7
 
 Run from the plugin directory:
 
@@ -27,7 +27,7 @@ Compatibility references reviewed:
 - [Order item deletion timing](https://developer.woocommerce.com/2026/08/31/changes-to-order-item-deletion/)
 - [WordPress 7.1.3 release notes](https://wordpress.org/news/2026/10/wordpress-7-1-3-maintenance-and-security-release/)
 
-The plugin declares compatibility through WooCommerce 11.2.1. The local test harness uses WooCommerce API doubles.
+The plugin declares compatibility through WooCommerce 11.3.1 (confirmed by the maintainer on a live site). The local test harness uses WooCommerce API doubles.
 
 For a future staging check, compare the Campaigns list and Help before/after on the same large-order dataset with both cold and warm caches. Confirm unchanged displayed amounts, then test checkout attribution, order editing/reassignment, status changes, partial/full refunds, deletion/restoration, CSV downloads, signup/login/reset, campaign moderation and profile uploads with HPOS enabled (synchronization off) and classic storage. Check browser navigation and keyboard tabs, including a failed request followed by Retry.
 

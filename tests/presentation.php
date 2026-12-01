@@ -61,7 +61,7 @@ check( str_contains( $plugin, '$rendered_campaign_content = $content;' ), 'Campa
 check( str_contains( $plugin, "add_filter( 'the_content', 'cm_display_product_on_child_campaign', 20 );" ), 'Campaign layout runs after the standard content-rendering filters.' );
 check( ! str_contains( $plugin, 'wpautop( wp_kses_post( $post->post_content ) )' ), 'Campaign stories are not reconstructed from raw post content.' );
 check( str_contains( $plugin, 'wp_oembed_get( $youtube_url )' ), 'The dedicated campaign video field retains its oEmbed path.' );
-check( str_contains( $plugin, '* Version: 1.2.6' ) && str_contains( $plugin, '* Requires at least: 7.1' ) && str_contains( $readme, 'Stable tag: 1.2.6' ), 'Release and minimum WordPress metadata are synchronized.' );
+check( str_contains( $plugin, '* Version: 1.2.7' ) && str_contains( $plugin, '* Requires at least: 7.1' ) && str_contains( $readme, 'Stable tag: 1.2.7' ), 'Release and minimum WordPress metadata are synchronized.' );
 check( str_contains( $plugin, 'role="progressbar"' ) && str_contains( $plugin, 'aria-valuenow=' ), 'Fundraising progress exposes accessible values.' );
 check( ! str_contains( $plugin, 'class="donation-status' ), 'Recent donations omit WooCommerce order-status labels.' );
 check( substr_count( $plugin, 'name="campaign_id"' ) >= 2, 'Simple and variable donation forms retain campaign attribution.' );

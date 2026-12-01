@@ -25,13 +25,41 @@ function cm_report_row( $row, $whole_order = false ) {
     ];
 }
 
+/**
+ * Reports tab: campaign totals and individual donations, as two views.
+ */
+function cm_render_reports_tab() {
+    $view  = sanitize_key( wp_unslash( $_GET['view'] ?? 'campaigns' ) );
+    $view  = 'donations' === $view ? 'donations' : 'campaigns';
+    $views = [
+        'campaigns' => __( 'Totals by campaign', 'wp-charity' ),
+        'donations' => __( 'Every donation', 'wp-charity' ),
+    ];
+    $links = [];
+    foreach ( $views as $slug => $label ) {
+        $links[] = '<li><a href="' . esc_url( fxm_admin_tab_url( 'reports', [ 'view' => $slug ] ) ) . '"' . ( $view === $slug ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
+    }
+    echo '<ul class="subsubsub">' . implode( ' |</li>', $links ) . '</li></ul><div class="clear"></div>';
+
+    if ( 'donations' === $view ) {
+        cm_render_donations_report();
+    } else {
+        cm_render_campaign_report();
+    }
+
+    echo '<details class="fxm-report-note"><summary>' . esc_html__( 'Which orders are counted?', 'wp-charity' ) . '</summary>';
+    echo '<p>' . esc_html__( 'Orders that are Completed, Processing or On hold are counted. Pending payment, Failed, Cancelled and Refunded orders are left out. Partial refunds are not subtracted.', 'wp-charity' ) . '</p>';
+    echo '<p>' . esc_html__( '"Totals by campaign" counts the whole value of each order. "Every donation" counts only the donation itself. The two can differ when an order also contains other purchases.', 'wp-charity' ) . '</p></details>';
+}
+
 function cm_render_donations_report() {
     $page = max( 1, absint( $_GET['donations_page'] ?? 1 ) );
     $data = cm_donation_page( null, $page );
-    $url = wp_nonce_url( admin_url( 'edit.php?post_type=campaign&page=fxm&tab=reports&export_donations_report=1' ), 'export_donations_report' );
-    echo '<h2>' . esc_html__( 'Reports', 'wp-charity' ) . '</h2><h3>' . esc_html__( 'Donations report', 'wp-charity' ) . '</h3>';
-    echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Export full report as CSV', 'wp-charity' ) . '</a></p>';
-    echo '<div class="campaign-report"><table class="widefat"><thead><tr>';
+    $url = wp_nonce_url( admin_url( 'edit.php?post_type=campaign&page=fxm&tab=reports&view=donations&export_donations_report=1' ), 'export_donations_report' );
+    echo '<h2>' . esc_html__( 'Every donation', 'wp-charity' ) . '</h2>';
+    echo '<p>' . esc_html__( 'One row for each donation, newest first. If someone donated to two campaigns in one order, you will see two rows.', 'wp-charity' ) . '</p>';
+    echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Download all donations (CSV)', 'wp-charity' ) . '</a> <span class="description">' . esc_html__( 'Opens in Excel, Numbers or Google Sheets.', 'wp-charity' ) . '</span></p>';
+    echo '<div class="campaign-report"><table class="widefat striped"><thead><tr>';
     foreach ( [ __( 'Order #', 'wp-charity' ), __( 'Customer name', 'wp-charity' ), __( 'Email', 'wp-charity' ), __( 'Customer number', 'wp-charity' ), __( 'Amount', 'wp-charity' ), __( 'Date', 'wp-charity' ), __( 'Campaign', 'wp-charity' ), __( 'Campaign created by', 'wp-charity' ) ] as $heading ) {
         echo '<th>' . esc_html( $heading ) . '</th>';
     }
@@ -53,7 +81,9 @@ function cm_render_campaign_report() {
     $page = max( 1, absint( $_GET['campaign_page'] ?? 1 ) );
     $query = new WP_Query( [ 'post_type' => 'campaign', 'post_status' => 'any', 'posts_per_page' => 20, 'paged' => $page, 'orderby' => [ 'date' => 'DESC', 'ID' => 'DESC' ] ] );
     $summaries = cm_campaign_summaries( wp_list_pluck( $query->posts, 'ID' ) );
-    echo '<h3>' . esc_html__( 'Campaign Report', 'wp-charity' ) . '</h3><table class="widefat"><thead><tr>';
+    echo '<h2>' . esc_html__( 'Totals by campaign', 'wp-charity' ) . '</h2>';
+    echo '<p>' . esc_html__( 'How much each campaign has raised so far. Press "View orders" to see the orders behind a total, or "Download" to save them as a spreadsheet.', 'wp-charity' ) . '</p>';
+    echo '<table class="widefat striped"><thead><tr>';
     foreach ( [ __( 'Campaign', 'wp-charity' ), __( 'Status', 'wp-charity' ), __( 'Goal', 'wp-charity' ), __( 'Total Raised', 'wp-charity' ), __( 'Orders', 'wp-charity' ) ] as $heading ) {
         echo '<th>' . esc_html( $heading ) . '</th>';
     }
@@ -62,14 +92,14 @@ function cm_render_campaign_report() {
         $summary = $summaries[ $campaign->ID ];
         $goal = (float) get_post_meta( $campaign->ID, '_donation_goal', true );
         $status = get_post_status_object( $campaign->post_status );
-        $export = wp_nonce_url( add_query_arg( [ 'export_campaign_orders' => 1, 'campaign_id' => $campaign->ID ], admin_url( 'edit.php?post_type=campaign&page=fxm&tab=help' ) ), 'export_campaign_orders_' . $campaign->ID );
+        $export = wp_nonce_url( add_query_arg( [ 'export_campaign_orders' => 1, 'campaign_id' => $campaign->ID ], admin_url( 'edit.php?post_type=campaign&page=fxm&tab=reports&view=campaigns' ) ), 'export_campaign_orders_' . $campaign->ID );
         echo '<tr><td><a href="' . esc_url( get_edit_post_link( $campaign->ID ) ) . '">' . esc_html( $campaign->post_title ) . '</a>';
         if ( $campaign->post_parent ) { echo '<br><small>' . sprintf( esc_html__( 'Child of: %s', 'wp-charity' ), esc_html( get_the_title( $campaign->post_parent ) ) ) . '</small>'; }
         echo '</td><td>' . esc_html( $status ? $status->label : $campaign->post_status ) . '</td><td>' . ( $goal ? wp_kses_post( wc_price( $goal ) ) : esc_html__( 'No goal set', 'wp-charity' ) ) . '</td><td>' . wp_kses_post( wc_price( $summary['order_total'] ) );
         if ( $goal > 0 ) { echo '<br><small>' . sprintf( esc_html__( '%s%% of goal', 'wp-charity' ), round( min( 100, $summary['order_total'] / $goal * 100 ) ) ) . '</small>'; }
         echo '</td><td>' . (int) $summary['order_count'];
         if ( $summary['order_count'] ) {
-            echo ' <button type="button" class="button cm-show-orders" aria-expanded="false" aria-controls="cm-orders-' . (int) $campaign->ID . '">' . esc_html__( 'View orders', 'wp-charity' ) . '</button> <a class="button" href="' . esc_url( $export ) . '">' . esc_html__( 'Export CSV', 'wp-charity' ) . '</a>';
+            echo ' <button type="button" class="button cm-show-orders" aria-expanded="false" aria-controls="cm-orders-' . (int) $campaign->ID . '">' . esc_html__( 'View orders', 'wp-charity' ) . '</button> <a class="button" href="' . esc_url( $export ) . '">' . esc_html__( 'Download (CSV)', 'wp-charity' ) . '</a>';
             echo '<div id="cm-orders-' . (int) $campaign->ID . '" class="cm-remote-list" data-action="cm_campaign_orders" data-campaign="' . (int) $campaign->ID . '" data-nonce="' . esc_attr( wp_create_nonce( 'cm_report_data' ) ) . '" hidden></div>';
         }
         echo '</td></tr>';

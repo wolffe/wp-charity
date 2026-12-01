@@ -1,20 +1,20 @@
 <?php
 /**
  * Plugin Name: WP Charity for WooCommerce
- * Plugin URI: https://4property.com/wordpress-plugins/wp-charity-wordpress-donation-plugin-fundraising/
+ * Plugin URI: https://github.com/wolffe/wp-charity
  * Description: The WordPress fundraising alternative for non-profits, created to help non-profits raise money on their own website.
- * Version: 1.2.6
+ * Version: 1.2.7
  * Author: Ciprian Popescu
  * Author URI: https://getbutterfly.com/
  * Requires at least: 7.1
  * Requires Plugins: woocommerce
- * Tested up to: 7.1.3
+ * Tested up to: 7.2
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: wp-charity
  *
  * WC requires at least: 7.0.0
- * WC tested up to: 11.2.1
+ * WC tested up to: 11.3.1
  *
  * WP Charity for WooCommerce (c) 2024-2026 Ciprian Popescu (https://getbutterfly.com/)
  *
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'CM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'CM_PLUGIN_VERSION', '1.2.6' );
+define( 'CM_PLUGIN_VERSION', '1.2.7' );
 
 require_once 'includes/donations.php';
 require_once 'includes/account-actions.php';
