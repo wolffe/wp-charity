@@ -9,9 +9,8 @@ Looking at **WP Charitable** or **GiveWP**? WP Charity takes a different approac
 | Document | Description |
 |----------|-------------|
 | [README.md](README.md) | Main plugin overview and features |
-| [HOW-TO.md](HOW-TO.md) | Complete setup and configuration guide |
+| [DOCUMENTATION.md](DOCUMENTATION.md) | Setup and administration: settings, campaigns, donation products, volunteers, shortcodes, reports and emails |
 | [USER-GUIDE.md](USER-GUIDE.md) | User guide for donors and volunteers |
-| [USER_DOCUMENTATION.md](USER_DOCUMENTATION.md) | Additional user documentation |
 
 ## Key Features
 

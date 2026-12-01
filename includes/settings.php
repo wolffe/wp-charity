@@ -294,6 +294,18 @@ function fxm_render_help_tab() {
                 </ul>
                 <p><?php esc_html_e( 'Example:', 'wp-charity' ); ?> <code>[campaign_buttons campaign_id="123" align="center"]</code></p>
             </details>
+            <details>
+                <summary><code>[donation_box]</code> — <?php esc_html_e( 'The goal, progress bar, summary and recent donations for a campaign.', 'wp-charity' ); ?></summary>
+                <ul>
+                    <li><code>campaign_id="123"</code> — <?php esc_html_e( 'Which campaign to use. Leave it out on a campaign page.', 'wp-charity' ); ?></li>
+                    <li><code>sticky="yes|no"</code> — <?php esc_html_e( 'Whether the box stays in view while scrolling. Yes is the default.', 'wp-charity' ); ?></li>
+                </ul>
+                <p><?php esc_html_e( 'Example:', 'wp-charity' ); ?> <code>[donation_box campaign_id="123" sticky="no"]</code></p>
+            </details>
+            <details>
+                <summary><code>[fxm-login]</code> <?php esc_html_e( 'and', 'wp-charity' ); ?> <code>[fxm-signup]</code> — <?php esc_html_e( 'The login form and the sign-up form on their own.', 'wp-charity' ); ?></summary>
+                <p><?php esc_html_e( 'Most sites only need [fxm-account], which already includes both. Use these to put the forms on separate pages.', 'wp-charity' ); ?></p>
+            </details>
         </div>
 
         <hr>

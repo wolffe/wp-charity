@@ -1,407 +1,187 @@
-# WP Charity User Guide
+# WP Charity for WooCommerce – User Guide
 
-Welcome to WP Charity, a powerful WordPress fundraising plugin that helps non-profits raise money directly on their website. This guide will help you understand how to use the platform as a donor, volunteer, or campaign supporter.
+This guide is for donors and volunteers on a website that uses WP Charity for WooCommerce. Site administrators should read the [Documentation](DOCUMENTATION.md).
 
 ## Table of Contents
 
 - [Getting Started](#getting-started)
 - [Making Donations](#making-donations)
-  - [Quick Donation Process](#quick-donation-process)
-  - [Donation Types](#donation-types)
-  - [Payment Security](#payment-security)
-- [Becoming a Volunteer](#becoming-a-volunteer)
-  - [Campaign Approval Process](#campaign-approval-process)
-  - [How to Become a Volunteer](#how-to-become-a-volunteer)
-  - [Volunteer Role Benefits](#volunteer-role-benefits)
 - [Understanding Campaigns](#understanding-campaigns)
-  - [Campaign Types](#campaign-types)
-  - [Campaign Information](#campaign-information)
-- [Campaign Features](#campaign-features)
-  - [Progress Tracking](#progress-tracking)
-  - [Campaign Timeline](#campaign-timeline)
-  - [Media Integration](#media-integration)
-- [Donation Options](#donation-options)
-  - [Standard Donations](#standard-donations)
-  - [Variable Donations](#variable-donations)
-  - [Name Your Price (Custom Donations)](#name-your-price-custom-donations)
-- [Tracking Progress](#tracking-progress)
-  - [Real-Time Updates](#real-time-updates)
-  - [Goal Achievement](#goal-achievement)
+- [Becoming a Volunteer](#becoming-a-volunteer)
+- [Your Account](#your-account)
+- [Creating a Fundraising Page](#creating-a-fundraising-page)
 - [Sharing Campaigns](#sharing-campaigns)
-  - [Built-in Sharing](#built-in-sharing)
-  - [Effective Sharing Tips](#effective-sharing-tips)
 - [Frequently Asked Questions](#frequently-asked-questions)
-  - [General Questions](#general-questions)
-  - [Donation Questions](#donation-questions)
-  - [Volunteer Questions](#volunteer-questions)
-  - [Technical Questions](#technical-questions)
-- [Support and Contact](#support-and-contact)
-  - [Getting Help](#getting-help)
-  - [Best Practices](#best-practices)
 - [Privacy and Security](#privacy-and-security)
-  - [Data Protection](#data-protection)
-  - [Safe Donating](#safe-donating)
-
----
 
 ## Getting Started
 
-WP Charity integrates seamlessly with your organization's WordPress website, providing a complete fundraising solution. The platform allows you to:
+WP Charity lets an organisation raise money on its own website. On the site you can:
 
-- **Make secure donations** using WooCommerce's trusted payment system
-- **Support specific campaigns** that matter to you
-- **Volunteer** to help with campaign management
-- **Track progress** of fundraising goals in real-time
-- **Share campaigns** with your network
-
----
+- **Donate** to a campaign through the site's secure WooCommerce checkout
+- **Follow a campaign's progress** towards its goal
+- **Volunteer** by creating your own fundraising page for one of the organisation's campaigns
+- **Share** campaigns with friends and family
 
 ## Making Donations
 
-### Quick Donation Process
+### How to donate
 
-1. **Browse Campaigns**: Visit any campaign page to see details about the cause
-2. **Choose Donation Amount**: Select from preset amounts or enter a custom amount
-3. **Complete Payment**: Use secure checkout powered by WooCommerce
-4. **Receive Confirmation**: Get email confirmation and see your donation listed
+1. **Open a campaign page** to read about the cause.
+2. **Choose an amount**, if the campaign offers a choice. The Donate button becomes active once you pick one.
+3. **Click Donate.** The donation is added to your cart.
+4. **Check out** using any payment method the site accepts.
+5. **Get a confirmation email** from the site with your order details.
 
-### Donation Types
+### Donation amounts
 
-#### Fixed Amount Donations
+Depending on how the organisation set up the campaign, you will see one of these:
 
-- Pre-set donation amounts (e.g., $25, $50, $100)
-- Quick one-click donation process
-- Ideal for recurring campaigns
+- **A single Donate button** for a fixed amount
+- **A choice of amounts**, for example 10, 25 or 50. Pick one, then click Donate.
+- **A "Custom" option**, if the organisation offers it. Choosing it shows an "Enter your donation amount" field. The amount must be at least 0.01.
 
-#### Custom Amount Donations
+### Payment security
 
-- Enter any amount you wish to donate
-- Perfect for personalized giving
-- Minimum donation amounts may apply
-
-### Payment Security
-
-- All payments are processed through WooCommerce
-- Secure SSL encryption protects your information
-- Multiple payment methods supported (cards, PayPal, etc.)
-
----
-
-## Becoming a Volunteer
-
-### Campaign Approval Process
-
-#### Admin-Controlled Moderation
-
-The website administrator controls whether campaigns require approval:
-
-**Draft Mode (Requires Approval)**
-- 📝 Campaigns are created as drafts
-- 👥 Not visible to the public until approved
-- ✅ Administrator reviews and publishes campaigns
-- 📧 Admin receives email notifications for new campaigns
-
-**Auto-Publish Mode (No Approval Required)**
-- 🚀 Campaigns are automatically published
-- 👀 Immediately visible to the public
-- ⚡ No administrator review required
-- 🔄 Real-time campaign creation
-
-### How to Become a Volunteer
-
-1. **Register Your Account**: Use the website's registration form to create your account
-2. **Account Setup**: Your account will automatically be created with volunteer privileges
-3. **Access Dashboard**: Log in to access the campaign management area
-4. **Start Creating**: Begin creating impactful campaigns
-
-#### Self-Registration Process
-
-- ✅ **Open Registration**: Anyone can register for a volunteer account
-- ✅ **Automatic Role Assignment**: New users automatically receive volunteer privileges
-- ✅ **Immediate Access**: Start creating campaigns right after registration
-- ✅ **No Manual Approval**: No need to wait for administrator approval to become a volunteer
-
-### Volunteer Role Benefits
-
-As a registered volunteer, you can:
-
-- ✅ Create and manage your own campaigns
-- ✅ Edit and publish campaign content
-- ✅ Upload images and media
-- ✅ View campaign analytics and donations
-- 🚫 Cannot edit other volunteers' campaigns (for security)
-- 🚫 Cannot delete other volunteers' campaigns
-
----
+Payments go through the site's WooCommerce checkout and its payment provider (for example Stripe or PayPal). Card details are handled by the payment provider and are not stored by WP Charity.
 
 ## Understanding Campaigns
 
-### Campaign Types
+### Main campaigns and volunteer pages
 
-#### Parent Campaigns
+- **Main campaigns** are the organisation's own fundraisers, for example "Emergency Relief Fund".
+- **Volunteer pages** are fundraisers created by supporters for a main campaign. They show "Part of" with a link to the main campaign, plus the volunteer's name, photo and story. Money donated on a volunteer page goes to the main campaign's cause.
 
-- **Main fundraising initiatives** (e.g., "Emergency Relief Fund")
-- Set overall fundraising goals
-- Can have multiple child campaigns
-- Show combined progress from all related campaigns
+### What a campaign page shows
 
-#### Child Campaigns
+- A picture and/or a YouTube video. When there are both, use the **Info** and **Video** tabs to switch.
+- The campaign story
+- **Amount raised** and, if there is a goal, the goal, the percentage and a progress bar
+- **"Goal reached. Thank you to all our donors!"** once the goal is met. Some campaigns hide the goal and progress bar at that point and show only the amount raised.
+- The **Donate** and **Share** buttons, and **Become a Volunteer** if the campaign welcomes volunteers
+- The start date and "Donations available until" date, if the campaign has them
+- A short summary
+- **Recent Donations**: the last 10 donations, with amount and date only
+- A **QR code** you can scan to open the campaign on a phone
 
-- **Specific sub-campaigns** (e.g., "School Supplies for District A")
-- Link to a parent campaign
-- Contribute to the parent campaign's overall goal
-- Show detailed information about specific needs
+### How progress is counted
 
-### Campaign Information
+The progress bar counts donations to that page. Donations on a volunteer's page count towards the volunteer's progress bar, not the main campaign's. Completed, Processing and On hold orders count. Pending, failed, cancelled and refunded orders do not.
 
-Each campaign page includes:
+Reaching the goal does not close the campaign: you can still donate. Campaign dates are shown for information; ask the organisation if you're unsure whether a campaign is still collecting.
 
-- **Campaign Story**: Detailed description of the cause
-- **Fundraising Goal**: Target amount to be raised
-- **Progress Bar**: Visual representation of current progress
-- **Recent Donations**: List of recent supporters
-- **Campaign Creator**: Information about who started the campaign
-- **Media Content**: Photos and videos related to the cause
+## Becoming a Volunteer
 
----
+1. Click **Become a Volunteer** on a campaign page, or open the site's account page.
+2. Choose **Sign up** and enter your first and last name, email, phone (optional) and a password. If the site has a privacy policy, tick the box to agree to it.
+3. Log in with your email and password.
 
-## Campaign Features
+Your account is created straight away with volunteer access. No one needs to approve it.
 
-### Progress Tracking
+As a volunteer you can:
 
-**Visual Progress Bar**
+- Create fundraising pages for campaigns that welcome volunteers
+- Edit your own pages and upload pictures
+- See donations made to your pages, including donor names and email addresses
 
-- Real-time updates as donations come in
-- Percentage completion display
-- Amount raised vs. goal target
-- Celebration message when goal is reached
+You cannot edit other people's pages, and you cannot delete a page yourself. Contact the organisation to remove one. Volunteers use the account page only; the WordPress dashboard is not available to them.
 
-**Recent Donations List**
+## Your Account
 
-- Shows latest supporters (expandable list)
-- Donation amounts and dates
-- Order status (processing, completed, etc.)
-- Builds social proof and momentum
+The account page has five tabs:
 
-### Campaign Timeline
+| Tab | What you can do |
+|-----|-----------------|
+| **Dashboard** | See a welcome message and log out |
+| **My Campaigns** | See your pages and their status (Published or Draft). Use **Edit**, **View Campaign** and **Share Campaign**. For a draft, **Remind admin to review** sends the review request again. |
+| **Donations** | See donations to your pages: amount, date, donor name, donor email and which page they gave to |
+| **New Campaign** | Create a fundraising page, or edit one |
+| **Profile** | Change your name, email, biography, profile picture or password. Leave the password fields empty to keep your current password. |
 
-**Start and End Dates**
+Forgot your password? Use the **Forgot password** tab on the account page and follow the link sent to your email.
 
-- Clear timeline for donation periods
-- Countdown displays when applicable
-- Automatic updates based on campaign status
+## Creating a Fundraising Page
 
-### Media Integration
+1. Open the **New Campaign** tab.
+2. **Choose the campaign** you want to raise money for. Only campaigns that welcome volunteers are listed. Its goal and dates are filled in for you; you can change them.
+3. Fill in:
+   - **Campaign Title**: short and clear
+   - **Summary**: one or two sentences shown on your page and in search results
+   - **Description**: your story. Why are you raising money, and what will it pay for?
+   - **Fundraising Goal**
+   - **Start and End Date** (optional)
+   - **YouTube Video URL** (optional)
+   - **Image**: JPG, PNG, GIF, WebP or AVIF; 1200 × 630 pixels works best
+4. Click **Add Campaign**.
 
-**Photos and Videos**
+### Will my page go live straight away?
 
-- Campaign images to tell the story
-- YouTube video integration
-- Tabbed interface for different media types
-- Mobile-responsive display
+The organisation decides, and the form tells you which applies:
 
----
-
-## Donation Options
-
-### Standard Donations
-
-**Simple Process**
-
-1. Click the "Donate" button
-2. Choose your amount (if multiple options available)
-3. Proceed to secure checkout
-4. Complete payment
-
-### Variable Donations
-
-**Multiple Options Available**
-
-- Different donation levels with various benefits
-- Special recognition tiers
-- Custom amounts for flexible giving
-
-**Example Options:**
-
-- **Bronze Supporter**: $25 - Basic recognition
-- **Silver Supporter**: $50 - Newsletter mention
-- **Gold Supporter**: $100 - Website recognition
-- **Custom Amount**: Enter your preferred amount
-
-### Name Your Price (Custom Donations)
-
-When "Custom" option is available:
-
-1. **Select "Custom"** from the dropdown menu
-2. **Enter Amount**: Input field appears for your desired donation
-3. **Minimum Requirements**: Must meet minimum donation threshold
-4. **Flexible Giving**: Perfect for budget-conscious donors
-
----
-
-## Tracking Progress
-
-### Real-Time Updates
-
-**Progress Indicators**
-
-- Live progress bars update automatically
-- Percentage completion calculations
-- Amount raised vs. goal comparisons
-- Success celebrations when goals are reached
-
-**Donation History**
-
-- Chronological list of all donations
-- Donation amounts and timing
-- Payment status tracking
-- Transparent fundraising progress
-
-### Goal Achievement
-
-**When Goals Are Reached**
-
-- 🎉 Automatic celebration message display
-- Continued donation acceptance (if enabled)
-- Thank you messages to all supporters
-- Option to set stretch goals
-
----
+- **Approval required:** your page is saved as a draft and isn't public yet. You and the organisation get an email. When they publish it, you get another email with a link to your live page.
+- **Automatic:** your page is published immediately.
 
 ## Sharing Campaigns
 
-### Built-in Sharing
+- The **Share** button on a campaign page, and **Share Campaign** in your account, open your device's share menu (for example WhatsApp, Messages, email or social apps). This works in most phone browsers and some desktop browsers.
+- If nothing happens when you click Share, copy the page address from your browser's address bar and paste it where you want to share it.
+- The **QR code** on each campaign page opens the campaign when scanned with a phone camera.
 
-**Share Button Features**
+Tips for sharing your page:
 
-- Native browser sharing (mobile devices)
-- Automatic title and URL inclusion
-- One-click sharing to social media
-- Email sharing capabilities
-
-**Sharing Options**
-
-- **Social Media**: Facebook, Twitter, Instagram, LinkedIn
-- **Direct Messaging**: WhatsApp, Telegram, SMS
-- **Email**: Share via email with friends and family
-- **Copy Link**: Direct URL sharing
-
-### Effective Sharing Tips
-
-1. **Personal Message**: Add your own reason for supporting
-2. **Specific Ask**: Mention the impact of donations
-3. **Urgency**: Share time-sensitive campaign information
-4. **Progress Updates**: Share milestones and achievements
-
----
+- **Make it personal**: say why the cause matters to you
+- **Be specific**: say what a donation will pay for
+- **Post updates**: share when you reach a milestone
+- **Thank your donors**: the Donations tab shows who gave
 
 ## Frequently Asked Questions
 
-### General Questions
+### Donating
 
-**Q: Is my donation secure?** A: Yes! All donations are processed through WooCommerce's secure payment system with SSL encryption.
+**Is my donation secure?**
+Yes. Donations are paid through the site's WooCommerce checkout and its payment provider.
 
-**Q: Will I receive a receipt?** A: Yes, you'll receive an email confirmation with your donation details that can serve as a receipt.
+**Will I get a receipt?**
+Yes. The site emails you an order confirmation with your donation details.
 
-**Q: Can I donate anonymously?** A: Donation listings show amounts and dates but don't publicly display personal information without consent.
+**Is my name shown publicly?**
+No. The Recent Donations list on a campaign page shows only amounts and dates. The person who created the campaign can see your name and email address in their account.
 
-**Q: Are donations tax-deductible?** A: This depends on your organization's tax status. Check with the organization for specific tax information.
+**Are donations tax-deductible?**
+That depends on the organisation and where you live. Ask the organisation.
 
-### Donation Questions
+**What payment methods can I use?**
+Whatever the site's checkout offers, for example cards or PayPal.
 
-**Q: What payment methods are accepted?** A: WooCommerce supports various payment methods including credit cards, PayPal, and other configured options.
+**Can I set up a monthly donation?**
+Only if the organisation offers it. It needs a subscriptions extension on their store.
 
-**Q: Can I set up recurring donations?** A: This depends on the specific WooCommerce payment extensions installed by the organization.
+**Can I cancel a donation?**
+Contact the organisation. Refunds are handled through their store.
 
-**Q: What happens if a campaign doesn't reach its goal?** A: Donations are typically still processed and used for the stated purpose, even if the full goal isn't reached.
+**Why is the Donate button greyed out?**
+The campaign offers a choice of amounts. Pick one first.
 
-**Q: Can I cancel my donation?** A: Once processed, donations typically cannot be cancelled. Contact the organization directly for specific policies.
+### Volunteering
 
-### Volunteer Questions
+**Do I need approval to become a volunteer?**
+No. Sign up on the account page and you can start straight away. Your fundraising pages may still need approval before they go public.
 
-**Q: How do I become a volunteer?** A: Simply register for an account on the website - you'll automatically receive volunteer privileges to create campaigns.
+**Can I edit someone else's page?**
+No. You can only edit pages you created.
 
-**Q: Do I need administrator approval to become a volunteer?** A: No, registration is open and automatic. You can start creating campaigns immediately after registering.
+**How do I know someone donated to my page?**
+You get an email when a donation to your page is confirmed. Several donations in one order arrive as one email. You can also check the Donations tab.
 
-**Q: Will my campaigns be published immediately?** A: This depends on the website's settings. Campaigns may require administrator approval (draft mode) or be published automatically (auto-publish mode).
-
-**Q: Can I edit other people's campaigns?** A: No, volunteers can only edit campaigns they created, ensuring security and accountability.
-
-**Q: What can I do as a volunteer?** A: Create campaigns, upload media, write content, and manage your own fundraising initiatives.
-
-### Technical Questions
-
-**Q: Why is the Donate button disabled?** A: For variable donations, you must select all required options before the button becomes active.
-
-**Q: The page isn't loading properly. What should I do?** A: Try refreshing the page, clearing your browser cache, or contacting the website administrator.
-
-**Q: Can I donate from my mobile device?** A: Yes! The platform is fully responsive and optimized for mobile donations.
-
-**Q: I'm having trouble with the custom amount field.** A: Ensure you're entering a valid number above the minimum amount. The field requires at least $0.01.
-
----
-
-## Support and Contact
-
-### Getting Help
-
-**Technical Issues**
-
-- Clear browser cache and cookies
-- Try a different browser or device
-- Disable browser extensions temporarily
-- Contact website administrator
-
-**Donation Problems**
-
-- Check your payment method details
-- Verify minimum donation requirements
-- Ensure all required fields are selected
-- Contact customer support
-
-**Campaign Questions**
-
-- Reach out to campaign creators directly
-- Contact the organization for general inquiries
-- Use the website's contact form for support
-
-### Best Practices
-
-**For Donors**
-
-- Double-check donation amounts before submitting
-- Keep email confirmations for your records
-- Share campaigns with your network
-- Follow up on campaign progress
-
-**For Volunteers**
-
-- Write compelling, honest campaign descriptions
-- Use high-quality images and videos
-- Set realistic, achievable goals
-- Engage with supporters and provide updates
-- Thank donors promptly and personally
-- Check if campaigns require approval or publish automatically
-
----
+**I didn't get a donation email.**
+Check your spam folder and that the email address in your Profile is correct. Emails are sent in the background and can take a few minutes.
 
 ## Privacy and Security
 
-### Data Protection
+- Card details are handled by the payment provider, not stored by WP Charity.
+- Campaign pages show donation amounts and dates, not donor names.
+- Donor names and email addresses are visible to the organisation and to the creator of the campaign the donor gave to.
+- The QR code on campaign pages is generated by an external service (api.qrserver.com), which receives the campaign's web address.
+- Check that you are on the organisation's real website and that the address starts with `https://` before you pay.
 
-- Personal information is protected according to privacy policies
-- Payment data is secured through industry-standard encryption
-- Donation amounts may be visible to encourage others
-- Contact information is kept confidential
-
-### Safe Donating
-
-- Always verify you're on the official website
-- Look for secure connection indicators (HTTPS/SSL)
-- Use trusted payment methods
-- Keep records of your donations
-- Report any suspicious activity
-
----
-
-*Thank you for supporting our fundraising efforts! Your contributions make a real difference in our community.*
+Thank you for supporting the cause!
