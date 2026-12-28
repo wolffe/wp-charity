@@ -381,10 +381,9 @@ function cm_send_admin_campaign_pending_email( $post_id ) {
         return false;
     }
 
-    $options             = get_option( 'cm_settings' );
-    $notification_emails = isset( $options['notification_emails'] ) ?
-        array_map( 'trim', explode( ',', $options['notification_emails'] ) ) :
-        [ get_option( 'admin_email' ) ];
+    // "Who should be told about new pages?" in the settings; empty means the site admin
+    $saved_emails        = trim( (string) get_option( 'fxm_notifications_emails' ) );
+    $notification_emails = array_map( 'trim', explode( ',', $saved_emails !== '' ? $saved_emails : (string) get_option( 'admin_email' ) ) );
 
     $subject = __( 'New Campaign Pending Review', 'wp-charity' );
 
