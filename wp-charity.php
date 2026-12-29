@@ -259,7 +259,7 @@ function cm_display_product_on_child_campaign( $content ) {
     }
 
     $youtube_url    = get_post_meta( $post->ID, '_youtube_url', true );
-    $youtube_embed  = $youtube_url ? wp_oembed_get( $youtube_url ) : '';
+    $youtube_embed  = $youtube_url ? $GLOBALS['wp_embed']->shortcode( [], $youtube_url ) : ''; // Cached by WordPress for a day
     $campaign_media = '';
     if ( $campaign_thumbnail && $youtube_embed ) {
         $tab_name = 'campaign-media-' . (int) $post->ID;
