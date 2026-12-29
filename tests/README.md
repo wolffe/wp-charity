@@ -1,4 +1,4 @@
-# Validation for 1.2.7
+# Validation for 1.2.8
 
 Run from the plugin directory:
 

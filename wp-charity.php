@@ -3,7 +3,7 @@
  * Plugin Name: WP Charity for WooCommerce
  * Plugin URI: https://github.com/wolffe/wp-charity
  * Description: The WordPress fundraising alternative for non-profits, created to help non-profits raise money on their own website.
- * Version: 1.2.7
+ * Version: 1.2.8
  * Author: Ciprian Popescu
  * Author URI: https://getbutterfly.com/
  * Requires at least: 7.1
@@ -41,7 +41,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'CM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'CM_PLUGIN_VERSION', '1.2.7' );
+define( 'CM_PLUGIN_VERSION', '1.2.8' );
 
 require_once 'includes/donations.php';
 require_once 'includes/account-actions.php';
