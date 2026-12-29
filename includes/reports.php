@@ -176,7 +176,8 @@ function cm_donation_export_rows( $campaign_id = 0 ) {
             $row = cm_report_row( $raw, $whole );
             if ( ! $row ) { continue; }
             $fields = $whole ? [ 'order_id', 'customer_name', 'email', 'amount', 'date', 'campaign_id', 'campaign_name', 'campaign_url' ] : [ 'order_number', 'customer_name', 'email', 'customer_number', 'amount', 'date', 'campaign_id', 'campaign_name', 'campaign_creator_name' ];
-            yield array_map( function ( $field ) use ( $row ) { return $row[ $field ]; }, $fields );
+            // An apostrophe stops spreadsheets from running donor text such as "=1+1" as a formula
+            yield array_map( function ( $field ) use ( $row ) { return is_string( $row[ $field ] ) && ! is_numeric( $row[ $field ] ) ? preg_replace( '/^(?=[=+\-@\t\r])/', "'", $row[ $field ] ) : $row[ $field ]; }, $fields );
         }
     } while ( $data['more'] );
 }
