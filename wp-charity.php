@@ -764,18 +764,15 @@ function cm_get_parent_campaign_goal() {
     $excerpt    = '';
     $content    = '';
 
-    if ( $parent_id ) {
+    // Only campaigns a volunteer can choose in the form
+    $parent_post = get_post( $parent_id );
+    if ( $parent_post && 'campaign' === $parent_post->post_type && 'publish' === $parent_post->post_status && cm_campaign_allows_volunteers( $parent_id ) ) {
         $goal       = get_post_meta( $parent_id, '_donation_goal', true );
         $start_date = get_post_meta( $parent_id, '_start_date', true );
         $end_date   = get_post_meta( $parent_id, '_end_date', true );
-
-        // Include additional parent campaign data for auto-populating fields
-        $parent_post = get_post( $parent_id );
-        if ( $parent_post ) {
-            $title   = $parent_post->post_title;
-            $excerpt = $parent_post->post_excerpt;
-            $content = $parent_post->post_content;
-        }
+        $title      = $parent_post->post_title;
+        $excerpt    = $parent_post->post_excerpt;
+        $content    = $parent_post->post_content;
     }
 
     wp_send_json_success(
