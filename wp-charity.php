@@ -429,7 +429,6 @@ function cm_generate_donation_form( $product_id, $campaign_id, $additional_butto
                 wc_enqueue_js(
                     "
                     jQuery(document).ready(function($) {
-                        console.log('Variation form handler loaded');
                         $('.variations_form').each(function() {
                             var \$form = $(this);
                             var \$variationGroups = \$form.find('.variation-radios');

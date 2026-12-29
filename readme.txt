@@ -59,6 +59,8 @@ Go to **WP Charity → Settings & Reports → Reports**. "Totals by campaign" sh
 * **Security:** Volunteers can only load the details of published campaigns that accept volunteers, not of drafts, private campaigns or other posts
 * **Security:** Donor names and emails starting with =, +, - or @ are exported as text in the CSV files, so spreadsheets don't run them as formulas
 * **Performance:** The campaign video embed is cached, so campaign pages no longer ask YouTube for it on every view
+* **Tidy:** Removed a leftover console message from the donation form
+
 = 1.2.7 =
 * **Admin layout:** Settings, Reports and Help are now three clear tabs. Reports holds both "Totals by campaign" (moved from Help) and "Every donation", each with its own CSV download, plus a short note on which orders are counted. The How To questions now live in Help, next to the shortcodes.
 * **Easier settings:** A getting-started checklist shows what is left to set up (account page, account shortcode, donation product, first campaign) with a link for each step. Settings are grouped into plain-language sections; GoHighLevel webhooks move into an optional "Advanced" section. Colour pickers now show the real default colours instead of black.
